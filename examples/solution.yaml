@@ -1,0 +1,37 @@
+apiVersion: scafctl.io/v1
+kind: Solution
+
+metadata:
+  name: metadata-example
+  version: 1.0.0
+  displayName: Metadata Provider Example
+  description: Minimal example solution demonstrating the metadata provider plugin for host and solution introspection.
+  category: examples
+  tags:
+    - example
+    - metadata
+    - introspection
+
+bundle:
+  plugins:
+    - name: metadata
+      kind: provider
+      version: ">=0.1.0"
+
+spec:
+  resolvers:
+    runtime:
+      description: Gather runtime metadata about the scafctl process and current solution
+      resolve:
+        with:
+          - provider: metadata
+
+  workflow:
+    actions:
+      report:
+        description: Report host platform and entrypoint metadata
+        provider: message
+        inputs:
+          type: success
+          message:
+            expr: '"Running on " + _.runtime.os + "/" + _.runtime.arch + " (entrypoint: " + _.runtime.entrypoint + ")"'

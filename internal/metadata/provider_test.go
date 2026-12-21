@@ -445,6 +445,7 @@ func TestExecuteProvider_EmptyPerExecutionSettings(t *testing.T) {
 		})
 	}
 }
+
 // context settings are present but carry no "metadata" key, the provider falls
 // back to the stored ConfigureProvider copy.
 func TestExecuteProvider_PerExecutionSettingsWithoutMetadataKey(t *testing.T) {

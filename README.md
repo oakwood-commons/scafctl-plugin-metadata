@@ -1,47 +1,71 @@
 # scafctl-plugin-metadata
 
-Metadata provider plugin for scafctl - returns runtime metadata about the process and solution
+Metadata provider plugin for scafctl. Returns runtime metadata about the host
+process and currently-executing solution, including build version, CLI
+arguments, working directory, entrypoint (`cli`/`api`), command path, solution
+metadata, platform (`os`/`arch`), and detected shell.
 
 ## Installation
 
-```bash
-# Build from source
-task build
+~~~bash
+# Build from source using scafctl actions.yaml
+scafctl run action build
 
 # Or download from releases
 gh release download --repo github.com/oakwood-commons/scafctl-plugin-metadata
-```
+~~~
 
 ## Usage
 
-Register this plugin in your scafctl configuration, then reference
-the **metadata** provider in your solutions:
+Declare the `metadata` plugin in `bundle.plugins` and reference the **metadata**
+provider in resolvers (see [examples/solution.yaml](examples/solution.yaml) for
+a complete runnable example):
 
-```yaml
-resolvers:
-  my-value:
-    resolve:
-      with:
-        - provider: metadata
-          inputs:
-            value: "hello"
-```
+~~~yaml
+bundle:
+  plugins:
+    - name: metadata
+      kind: provider
+      version: ">=0.1.0"
+
+spec:
+  resolvers:
+    runtime:
+      resolve:
+        with:
+          - provider: metadata
+~~~
+
+Validate and run the bundled example solution:
+
+~~~bash
+scafctl validate -f examples/solution.yaml
+scafctl run solution -f examples/solution.yaml
+~~~
 
 ## Development
 
-```bash
+Tasks are defined in [actions.yaml](actions.yaml) and executed with `scafctl`:
+
+~~~bash
 # Run tests
-task test
+scafctl run action test
+
+# Run tests with coverage
+scafctl run action test-cover
+
+# Check formatting (gofmt -s)
+scafctl run action format-check
 
 # Run linter
-task lint
+scafctl run action lint
 
-# Build
-task build
+# Build plugin binary
+scafctl run action build
 
-# Full CI pipeline
-task ci
-```
+# Full local CI pipeline
+scafctl run action ci
+~~~
 
 ## Contributing
 
